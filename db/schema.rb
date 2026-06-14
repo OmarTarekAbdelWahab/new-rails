@@ -10,7 +10,16 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_14_110409) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_14_110520) do
+  create_table "post_editors", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "post_id", null: false
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["post_id"], name: "index_post_editors_on_post_id"
+    t.index ["user_id"], name: "index_post_editors_on_user_id"
+  end
+
   create_table "posts", force: :cascade do |t|
     t.string "content"
     t.datetime "created_at", null: false
@@ -30,5 +39,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_14_110409) do
     t.datetime "updated_at", null: false
   end
 
+  add_foreign_key "post_editors", "posts"
+  add_foreign_key "post_editors", "users"
   add_foreign_key "posts", "users"
 end
